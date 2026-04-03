@@ -1,0 +1,6 @@
+{
+  "in_reply_to": "email_002",
+  "to": "mary.jones@datacorp.io",
+  "subject": "Re: Cannot log in - 403 Forbidden error",
+  "body": " Hi Mary Jones,\n\nThank you for reaching out and bringing this issue to our attention. I understand how urgent this matter is given your client presentation tomorrow morning.\n\nOur technical team has been notified and is actively investigating the \"403 - Access Forbidden\" error you've been experiencing with your DataCorp account since this morning. In the meantime, please try these steps to potentially resolve the issue:\n\n1. Clear your browser's local storage by typing `chrome://clear-browser-data` in the address bar (for Google Chrome) or using the equivalent commands for Firefox and Edge.\n2. Disable any security extensions or plugins that may be causing the conflict.\n3. Try accessing our platform using a private/incognito browser window.\n\nI'll personally keep you updated on the progress. Our team aims to provide an update within 24 hours at most. If the issue persists, please do not hesitate to reply directly to this email or contact us via support chat if available.\n\nBest regards,\nThe Support Team - DataCorp"
+}

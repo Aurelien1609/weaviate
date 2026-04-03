@@ -1,0 +1,9 @@
+{
+  "id": "email_002",
+  "from": "mary.jones@datacorp.io",
+  "to": "support@company.com",
+  "subject": "Cannot log in - 403 Forbidden error",
+  "body": "Hello Support Team,\n\nSince this morning, I've been unable to access your platform.\nEvery time I try to log in with my usual credentials, I get a \n\"403 - Access Forbidden\" error message.\n\nHere's what I've already tried:\n- Resetting my password via the \"Forgot password\" link\n- Clearing my browser cache and cookies\n- Using a different browser (Chrome, Firefox, Edge)\n- Trying from a different network (home WiFi + mobile hotspot)\n\nNone of these worked. This is quite urgent because I have a client \npresentation tomorrow morning and all my reports are stored on \nyour platform.\n\nMy account email is: mary.jones@datacorp.io\nCompany: DataCorp\nPlan: Enterprise\n\nPlease help ASAP.\n\nThanks,\nMary Jones\nProject Manager - DataCorp",
+  "date": "2025-01-15T10:45:00",
+  "read": false
+}

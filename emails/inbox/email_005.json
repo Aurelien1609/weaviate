@@ -1,0 +1,9 @@
+{
+  "id": "email_005",
+  "from": "angry.customer@example.com",
+  "to": "complaints@company.com",
+  "subject": "URGENT - Extremely disappointed with your service",
+  "body": "To whom it may concern,\n\nI am writing to express my EXTREME dissatisfaction with your service.\n\nIt has now been THREE WEEKS since I placed order #ORD-2024-5678, \nand I have yet to receive my delivery. This is completely unacceptable.\n\nHere's a timeline of my frustrating experience:\n- Jan 2: Placed order, received confirmation email\n- Jan 8: No shipping notification, contacted support via chat\n- Jan 10: Called support, was put on hold for 45 minutes\n- Jan 12: Sent email to support, got an auto-reply\n- Jan 15: Still nothing. No tracking number. No update.\n\nI have called your customer service FOUR times, and each time I get \ntransferred from one department to another with zero resolution.\n\nIf I don't receive a satisfactory response within 48 hours, I will:\n1. Demand a full refund plus compensation for wasted time\n2. File a complaint with the Better Business Bureau\n3. Leave detailed negative reviews on every platform I can find\n4. Dispute the charge with my credit card company\n\nI expect an IMMEDIATE response with a concrete resolution plan.\n\nThomas Brown\nOrder #ORD-2024-5678",
+  "date": "2025-01-15T17:30:00",
+  "read": false
+}

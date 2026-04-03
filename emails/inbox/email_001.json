@@ -1,0 +1,9 @@
+{
+  "id": "email_001",
+  "from": "john.smith@techplus.com",
+  "to": "sales@company.com",
+  "subject": "Request for pricing on your SaaS platform",
+  "body": "Hi there,\n\nMy name is John Smith, CTO at TechPlus Inc. We're a mid-size company \nwith about 200 employees, and we're currently evaluating document \nmanagement solutions for our engineering team.\n\nCould you please send me your pricing details for:\n- An enterprise license for 50 users\n- Onboarding and team training\n- Annual maintenance and support plan\n\nWe're looking to kick off the project in Q2 2025, so timing is \nfairly flexible at this point.\n\nI'd also appreciate any case studies you might have from similar \ncompanies in the tech sector.\n\nBest regards,\nJohn Smith\nCTO - TechPlus Inc.",
+  "date": "2025-01-15T09:30:00",
+  "read": false
+}

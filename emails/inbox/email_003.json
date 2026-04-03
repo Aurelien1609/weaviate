@@ -1,0 +1,9 @@
+{
+  "id": "email_003",
+  "from": "peter.wilson@gmail.com",
+  "to": "careers@company.com",
+  "subject": "Application for Senior Python Developer position",
+  "body": "Dear Hiring Manager,\n\nI'm writing to express my interest in the Senior Python Developer \nposition posted on your careers page last week.\n\nI'm a software engineer with 6 years of experience specializing in \nPython backend development and machine learning infrastructure.\n\nKey qualifications:\n- MSc in Computer Science from MIT (2018)\n- 6 years of professional Python experience\n- Strong background in FastAPI, Django, and Flask\n- Experience with PostgreSQL, MongoDB, Redis, and Weaviate\n- Proficient with Docker, Kubernetes, and AWS/GCP\n- Published 2 papers on applied NLP at ACL conferences\n\nI'm currently based in San Francisco and open to both remote and \nhybrid work arrangements. I'm available to start within 2 weeks \nof an offer.\n\nMy resume and portfolio are attached. I'd welcome the opportunity \nto discuss how my skills align with your team's needs.\n\nBest regards,\nPeter Wilson",
+  "date": "2025-01-15T14:20:00",
+  "read": false
+}
