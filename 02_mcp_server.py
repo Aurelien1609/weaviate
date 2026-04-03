@@ -13,7 +13,7 @@ This server exposes 4 TOOLS that the agent can call:
   🔧 list_emails      → Get a summary of all inbox emails
   🔧 read_email       → Get the full content of one email
   🔧 search_templates → Semantic search in Weaviate for reply templates
-  🔧 save_draft       → Save a draft reply to disk
+  🔧 save_draft       → Save a draft reply to disk (with template trace)
 
 The server communicates with the agent via STDIO (standard input/output),
 using JSON-RPC messages. The MCP SDK handles all the protocol details.
@@ -33,10 +33,6 @@ import os
 import glob
 
 # ── Initialize the MCP server ────────────────────────────
-# FastMCP is a high-level wrapper that makes it easy to
-# create MCP servers. We just define functions and decorate
-# them with @mcp.tool() — the SDK handles serialization,
-# schema generation, and protocol compliance.
 mcp = FastMCP(
     name="email-assistant",
     instructions=(
@@ -70,7 +66,6 @@ def list_emails() -> str:
         with open(filepath, "r", encoding="utf-8") as f:
             email = json.load(f)
             # Only return summary fields, not the full body
-            # (saves tokens when the agent is deciding what to do)
             emails.append({
                 "id": email["id"],
                 "from": email["from"],
@@ -97,7 +92,6 @@ def read_email(email_id: str) -> str:
     """
     filepath = f"{INBOX_DIR}/{email_id}.json"
 
-    # Handle the case where the email doesn't exist
     if not os.path.exists(filepath):
         return json.dumps({
             "error": f"Email '{email_id}' not found in inbox"
@@ -119,34 +113,14 @@ def search_templates(query: str, limit: int = 2) -> str:
     Performs a semantic search in Weaviate to find the most
     relevant email reply templates.
 
-    HOW IT WORKS:
-    1. The query text is converted to a vector embedding
-       (by the local transformer model in Docker)
-    2. Weaviate finds the templates whose vectors are closest
-       to the query vector (cosine similarity)
-    3. Returns the best matches ranked by relevance
-
-    This is much smarter than keyword matching! For example,
-    searching "user locked out of account" will match the
-    "technical support" template even though those exact words
-    aren't in the template.
-
     Args:
         query: Natural language description or email content
         limit: Maximum number of results (default: 2)
     """
-    # Create a fresh connection for each call.
-    # MCP tools should be stateless — each invocation is independent.
     client = weaviate.connect_to_local()
     try:
         collection = client.collections.get("EmailTemplate")
 
-        # near_text() is the key Weaviate method for semantic search.
-        # It vectorizes the query and finds nearest neighbors.
-        #
-        # return_metadata=MetadataQuery(distance=True) is CRITICAL:
-        # Without it, obj.metadata.distance would be None, which
-        # would crash our agent when it tries to format the distance.
         results = collection.query.near_text(
             query=query,
             limit=limit,
@@ -160,42 +134,72 @@ def search_templates(query: str, limit: int = 2) -> str:
                 "title": obj.properties.get("title", ""),
                 "template": obj.properties.get("template", ""),
                 "tone": obj.properties.get("tone", ""),
-                # Distance = how far the vectors are apart.
-                # Lower = more similar (0 = perfect match).
                 "distance": obj.metadata.distance
             })
 
         return json.dumps(templates, ensure_ascii=False, indent=2)
 
     finally:
-        # Always close the connection to avoid resource leaks
         client.close()
 
 
 # ══════════════════════════════════════════════════════════
-#  TOOL 4: SAVE A DRAFT REPLY
+#  TOOL 4: SAVE A DRAFT REPLY (with template traceability)
 # ══════════════════════════════════════════════════════════
 
 @mcp.tool()
-def save_draft(email_id: str, to: str, subject: str, body: str) -> str:
+def save_draft(
+    email_id: str,
+    to: str,
+    subject: str,
+    body: str,
+    template_category: str = "",
+    template_title: str = "",
+    template_tone: str = "",
+    template_distance: float = -1.0,
+    template_body: str = ""
+) -> str:
     """
-    Saves a draft reply as a JSON file in the drafts folder.
-    In a real application, this could send the email via SMTP
-    or save it to a drafts folder in Gmail/Outlook.
+    Saves a draft reply as a JSON file, including full traceability
+    of which Weaviate template was used to generate it.
+
+    This is important for:
+    - Auditing: knowing WHY the agent replied a certain way
+    - Debugging: checking if Weaviate found the right template
+    - Improving: adjusting templates if replies aren't good enough
 
     Args:
         email_id: The ID of the original email being replied to
         to: The recipient's email address
         subject: The reply subject line
         body: The full reply body text
+        template_category: Category of the matched template (e.g., "complaint")
+        template_title: Title of the matched template
+        template_tone: Recommended tone from the template
+        template_distance: Semantic distance (lower = better match)
+        template_body: The original template text used as inspiration
     """
     os.makedirs(DRAFTS_DIR, exist_ok=True)
 
+    # ── Build the draft with full traceability ────────────
     draft = {
-        "in_reply_to": email_id,
-        "to": to,
-        "subject": subject,
-        "body": body
+        # The reply itself
+        "reply": {
+            "in_reply_to": email_id,
+            "to": to,
+            "subject": subject,
+            "body": body
+        },
+
+        # Which template was used and why
+        # This lets you trace exactly how the reply was generated
+        "template_used": {
+            "category": template_category,
+            "title": template_title,
+            "tone": template_tone,
+            "distance": template_distance,
+            "template_text": template_body
+        }
     }
 
     filepath = f"{DRAFTS_DIR}/reply_{email_id}.json"
@@ -204,16 +208,14 @@ def save_draft(email_id: str, to: str, subject: str, body: str) -> str:
 
     return json.dumps({
         "status": "success",
-        "message": f"Draft saved to {filepath}"
+        "message": f"Draft saved to {filepath}",
+        "template_used": template_title
     }, ensure_ascii=False)
 
 
 # ══════════════════════════════════════════════════════════
 #  MCP RESOURCE: Inbox statistics
 # ══════════════════════════════════════════════════════════
-# Resources are read-only data that agents can inspect.
-# Unlike tools, they don't perform actions — they just
-# provide context.
 
 @mcp.resource("email://stats")
 def get_stats() -> str:
@@ -226,11 +228,5 @@ def get_stats() -> str:
     })
 
 
-# ── Start the server ─────────────────────────────────────
-# When run directly, this starts the MCP server in STDIO mode.
-# The agent (03_agent.py) launches this script as a subprocess
-# and communicates with it over stdin/stdout using JSON-RPC.
-#
-# You do NOT need to run this file manually!
 if __name__ == "__main__":
     mcp.run()

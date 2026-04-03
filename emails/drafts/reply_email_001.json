@@ -1,6 +1,15 @@
 {
-  "in_reply_to": "email_001",
-  "to": "john.smith@techplus.com",
-  "subject": "Re: Request for pricing on your SaaS platform",
-  "body": " Dear John Smith, CTO at TechPlus Inc.,\n\nThank you for your interest in our SaaS platform and for considering us for your document management needs within your engineering team.\n\nI'd be delighted to provide you with detailed pricing information tailored specifically for an enterprise license for 50 users, onboarding and team training, and an annual maintenance and support plan. To ensure that we offer a comprehensive proposal, I would like to schedule a brief call to discuss your requirements in greater depth.\n\nCould you please share some time slots that work well for you this week? I'm confident that our discussion will help us deliver a customized solution for TechPlus Inc. and meet your project kick-off goals in Q2 2025.\n\nIn addition, if you have any case studies from similar tech sector companies we could review during our call, it would be greatly appreciated as it will help illustrate the value of our platform within your industry.\n\nBest regards,\nThe Sales Team"
+  "reply": {
+    "in_reply_to": "email_001",
+    "to": "john.smith@techplus.com",
+    "subject": "Re: Request for pricing on your SaaS platform",
+    "body": " Dear John Smith, CTO at TechPlus Inc.,\n\nThank you for your interest in our services. I'm delighted that TechPlus is considering our document management platform for your engineering team.\n\nI'd be happy to provide you with detailed pricing information tailored to your needs, specifically for:\n- An enterprise license for 50 users\n- Onboarding and team training\n- Annual maintenance and support plan\n\nTo ensure I offer the most accurate and beneficial proposal, I would like to schedule a brief call with you this week. During our conversation, we can discuss your requirements in more detail and address any questions you may have.\n\nPlease find below some available time slots for a call:\n- Tuesday, 18th January at 2 PM EST\n- Wednesday, 19th January at 10 AM EST\n- Thursday, 20th January at 3 PM EST\n\nShould these times not suit you, please let me know your preferred alternatives. I look forward to our discussion and helping TechPlus optimize its document management processes.\n\nBest regards,\nThe Sales Team"
+  },
+  "template_used": {
+    "category": "pricing_request",
+    "title": "Reply to a pricing or quote request",
+    "tone": "professional, warm, and commercial",
+    "distance": 0.5186285972595215,
+    "template_text": "Dear {name},\n\nThank you for your interest in our services.\n\nI'd be happy to provide you with detailed pricing information tailored \nto your specific needs. We offer several plans designed for teams of \nvarious sizes.\n\nI'd love to schedule a quick call to better understand your requirements \nand put together a customized proposal for you.\n\nCould you share a few time slots that work for you this week?\n\nBest regards,\nThe Sales Team"
+  }
 }

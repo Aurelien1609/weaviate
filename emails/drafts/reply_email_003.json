@@ -1,6 +1,15 @@
 {
-  "in_reply_to": "email_003",
-  "to": "peter.wilson@gmail.com",
-  "subject": "Re: Application for Senior Python Developer position",
-  "body": " Dear Peter Wilson,\n\nThank you for your application for the Senior Python Developer position at our company. We appreciate your interest in joining our team and are impressed by your extensive qualifications and experience.\n\nWe have received your resume and portfolio, and our hiring team will carefully review your application to ensure it aligns with our requirements. We anticipate that we'll be in touch within the next two weeks with an update on the next steps in the process.\n\nIn the meantime, please feel free to reach out if you have any questions or need further clarification about the position or the application process.\n\nBest regards,\nThe Human Resources Team"
+  "reply": {
+    "in_reply_to": "email_003",
+    "to": "peter.wilson@gmail.com",
+    "subject": "Re: Application for Senior Python Developer position",
+    "body": " Dear Peter Wilson,\n\nThank you for expressing your interest in the Senior Python Developer role at our company. We truly appreciate your application and are impressed by your extensive qualifications and experience.\n\nYour background in Python backend development, machine learning infrastructure, and proficiency with FastAPI, Django, Flask, Docker, Kubernetes, AWS/GCP, and various databases is very impressive. The published papers on applied NLP at ACL conferences further highlight your expertise in the field.\n\nWe will carefully review your application and resume within the next two weeks and will be in touch with an update on next steps. In the meantime, if you have any questions or need to clarify any information, please feel free to reach out.\n\nBest regards,\nThe HR Team"
+  },
+  "template_used": {
+    "category": "job_application",
+    "title": "Acknowledgment of a job application",
+    "tone": "professional, warm, and encouraging",
+    "distance": 0.47759121656417847,
+    "template_text": "Dear {name},\n\nThank you for applying for the {position} role at our company. We truly \nappreciate your interest in joining our team.\n\nWe've received your application and our hiring team will carefully review \nyour qualifications. We'll be in touch within the next two weeks with \nan update on next steps.\n\nIn the meantime, feel free to reach out if you have any questions.\n\nBest regards,\nThe Human Resources Team"
+  }
 }

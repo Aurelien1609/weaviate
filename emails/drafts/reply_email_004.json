@@ -1,6 +1,15 @@
 {
-  "in_reply_to": "email_004",
-  "to": "sophie.chen@innovatai.com",
-  "subject": "Re: Strategic partnership opportunity in AI",
-  "body": " Dear Sophie Chen,\n\nThank you for reaching out from InnovatAI and expressing interest in a potential collaboration. We're always excited to explore opportunities that create mutual value, and your proposal aligns well with our strategic direction.\n\nIntegrating your AI summarization engine into our platform, joint go-to-market efforts for enterprise clients, and shared R&D on retrieval-augmented generation (RAG) indeed present strong synergies between our companies. We appreciate the success you've had in partnering with three companies in adjacent markets and achieving 40% revenue uplift within the first year.\n\nI propose that we set up an initial call to further discuss this exciting opportunity. Here are a few slots that work on our end:\n- Monday, January 27th at 10:00 AM (EST)\n- Tuesday, January 28th at 3:00 PM (EST)\n- Wednesday, January 29th at 11:00 AM (EST)\n\nPlease let me know if any of these times work for you, or suggest alternative dates and times that would be more convenient. I'm looking forward to connecting and exploring this partnership in greater detail.\n\nBest regards,\nThe Management Team - ABC Document Solutions"
+  "reply": {
+    "in_reply_to": "email_004",
+    "to": "sophie.chen@innovatai.com",
+    "subject": "Re: Strategic partnership opportunity in AI",
+    "body": " Dear Sophie Chen,\n\nThank you for reaching out from InnovatAI. We are indeed excited to explore potential collaborations that could create mutual value. Your proposal aligns well with our strategic direction, particularly in the areas of AI integration and joint go-to-market strategies.\n\nI'd be delighted to schedule an initial call to discuss this opportunity further. Here are a few slots that work on our end for the week of January 27th:\n\n1. Monday, January 28th from 10:00 - 10:45 AM EST\n2. Tuesday, January 29th from 3:00 - 3:45 PM EST\n3. Wednesday, January 30th from 11:00 - 11:45 AM EST\n\nPlease let me know which time works best for you. We can conduct the call via video conference or arrange a meeting in person if you're in the New York area.\n\nLooking forward to our conversation.\n\nBest regards,\nThe [Your Company Name] Team"
+  },
+  "template_used": {
+    "category": "partnership",
+    "title": "Reply to a partnership or meeting proposal",
+    "tone": "professional, open, and enthusiastic",
+    "distance": 0.3379054665565491,
+    "template_text": "Dear {name},\n\nThank you for reaching out. We're always excited to explore collaborations \nthat create mutual value.\n\nYour proposal is very interesting and aligns well with our strategic \ndirection. I'd love to set up an initial call to discuss this further.\n\nHere are a few slots that work on our end: [available times]\n\nLooking forward to the conversation.\n\nBest regards,\nThe Management Team"
+  }
 }
